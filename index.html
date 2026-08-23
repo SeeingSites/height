@@ -225,19 +225,24 @@ function calc(){
   }
 
   const heightTax = deficit * perInch;
-  const extra = heightTax;
+  const extra = Math.max(0, heightTax - base);
   const total = base + extra;
 
   $("total").textContent = fmt(total);
   $("extra").textContent = deficit === 0
     ? "You\u2019re already at or above target. Keep the money."
-    : `That\u2019s ${fmt(extra)} extra on top of your current ${fmt(base)}`;
+    : extra === 0
+      ? `You already make ${fmt(base)}. The formula says you\u2019re covered. Still short though.`
+      : `That\u2019s ${fmt(extra)} extra on top of your current ${fmt(base)}`;
 
   let verdict = "";
   let emoji = "\ud83d\udccf\ud83d\udcb0";
   if(deficit === 0){
     verdict = "Congratulations. You may now talk about the weather like a normal person.";
     emoji = "\ud83d\ude0e\ud83d\udc4d";
+  } else if(extra === 0){
+    verdict = "Money can\u2019t buy height. But at least you\u2019re rich.";
+    emoji = "\ud83d\udcb0\ud83d\udc4c";
   } else if(extra < 20000){
     verdict = "Mild inconvenience. A slightly nicer apartment might do it.";
     emoji = "\ud83e\udd37";
@@ -268,7 +273,14 @@ function calc(){
   bd.appendChild(buildRow("Target height", `${fmtHeight(t)} (${t} in)`));
   bd.appendChild(buildRow("Height deficit", `${deficit} inch${deficit!==1?"es":""}`));
   bd.appendChild(buildRow(`Per-inch rate${h < 68 ? " (short-king tier)" : ""}`, `${rateLabel}/inch`));
-  bd.appendChild(buildRow("Extra required", fmt(extra)));
+  bd.appendChild(buildRow("Formula requires", fmt(heightTax)));
+  if(extra > 0){
+    bd.appendChild(buildRow("You currently earn", fmt(base)));
+    bd.appendChild(buildRow("Extra needed", fmt(extra)));
+  } else if(deficit > 0){
+    bd.appendChild(buildRow("You currently earn", fmt(base)));
+    bd.appendChild(buildRow("Status", "Already covered \u2714\ufe0f"));
+  }
 
   const jokes = [
     "Women\u2019s eyes have a built-in currency converter. Science is still catching up.",
@@ -277,9 +289,11 @@ function calc(){
     "This calculator assumes linear preference. Reality is more like a step function at 6\u20320\u2033.",
     "If the number scares you, just tell people you\u2019re 6\u20320\u2033 in Europe.",
     "The real flex is being happy at your actual height. But that\u2019s less funny.",
-    mode === "real"
-      ? "Academic researchers spent years proving what the internet already knew: short = expensive."
-      : "The meme number is 28x the research number. Peer review hasn\u2019t caught up yet."
+    extra === 0
+      ? "Congratulations, you\u2019re rich enough. Too bad that doesn\u2019t add inches."
+      : mode === "real"
+        ? "Academic researchers spent years proving what the internet already knew: short = expensive."
+        : "The meme number is 28x the research number. Peer review hasn\u2019t caught up yet."
   ];
   $("joke").textContent = jokes[Math.floor(Math.random()*jokes.length)];
 }
