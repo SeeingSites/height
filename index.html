@@ -24,58 +24,101 @@
   --accent-2:      #4ecdc4;
   --accent-3:      #ffe66d;
   --duck:          #ff9f43;
-  --sky-gradient:  linear-gradient(180deg, #a8d8ff 0%, #e8f4fc 55%, #fff8e7 100%);
+  --neon-pink:     #ff2d95;
+  --neon-yellow:   #ffe66d;
+  --neon-blue:     #00d4ff;
+  --sky-gradient:  linear-gradient(180deg, #4db8ff 0%, #87ceeb 30%, #b8e4f9 60%, #e8f4fc 100%);
   --radius:        16px;
   --radius-sm:     10px;
-  --card-shadow:   0 8px 24px rgba(74, 144, 226, 0.12);
+  --card-shadow:   0 8px 24px rgba(74, 144, 226, 0.15);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--sky-gradient);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 .wrap{max-width:900px;margin:auto;padding:28px 18px 50px}
 .hero{margin-bottom:22px;text-align:center}
-.hero-img{width:100%;border-radius:var(--radius);margin-bottom:16px;box-shadow:var(--card-shadow)}
-h1{font-size:32px;margin:0 0 6px;color:#ff6b9d}
-.sub{color:var(--muted);max-width:720px;margin:0 auto 22px}
+.hero-img{width:100%;border-radius:var(--radius);margin-bottom:16px;box-shadow:0 8px 32px rgba(0,0,0,0.18)}
+h1{font-size:36px;margin:0 0 6px;font-weight:900;background:linear-gradient(135deg,var(--neon-pink),var(--accent),var(--neon-yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 8px rgba(255,45,149,0.3))}
+.sub{color:var(--muted);max-width:720px;margin:0 auto 22px;font-size:15px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:22px;margin:16px 0;box-shadow:var(--card-shadow)}
 label{display:block;font-weight:700;margin-bottom:8px}
 .hint{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:4px}
 .range-row{display:grid;grid-template-columns:1fr 100px;gap:12px;align-items:center}
+.feet-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 input[type=range]{width:100%;accent-color:var(--accent-2)}
 input[type=number]{width:100%;background:#f0f9ff;border:2px solid var(--line);border-radius:var(--radius-sm);padding:10px;font-size:16px;color:var(--text)}
 input:focus,select:focus{outline:2px solid var(--accent-2);outline-offset:1px}
 .result{text-align:center;padding:28px 16px}
-.big{font-size:42px;font-weight:800;color:var(--accent);letter-spacing:-1px}
+.big{font-size:48px;font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,var(--neon-pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .ratio{font-size:18px;margin-top:6px;color:var(--text)}
 .small{color:var(--muted);font-size:13px;margin-top:10px}
-.emoji{font-size:48px;margin-bottom:8px}
-.bar{height:12px;background:#dbeafe;border-radius:99px;overflow:hidden;margin:18px 0}
-.fill{height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));width:0;transition:width .3s ease}
+.emoji{font-size:52px;margin-bottom:8px}
+.bar{height:14px;background:#e0eef8;border-radius:99px;overflow:hidden;margin:18px 0}
+.fill{height:100%;background:linear-gradient(90deg,var(--accent-2),var(--neon-pink));width:0;transition:width .3s ease}
 .breakdown{display:grid;gap:8px;margin-top:12px}
 .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
 .row:last-child{border:0}
 footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
 .funny{background:#fff8e7;border:2px dashed var(--accent-3);border-radius:var(--radius-sm);padding:12px;margin-top:14px;font-size:14px}
+.cite{background:#f0f9ff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;margin-top:14px;font-size:12px;color:var(--muted);line-height:1.6}
+.cite strong{color:var(--text)}
+.mode-toggle{display:flex;gap:0;border:2px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:16px}
+.mode-btn{flex:1;padding:10px;border:0;background:#f0f9ff;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.mode-btn.active{background:var(--accent);color:#fff}
+.mode-btn:not(.active):hover{background:#e0eef8}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <img src="image.jpg" alt="Height meets money satire calculator" class="hero-img">
+    <img src="image.jpg" alt="Neon sign reading Height to Money Compensator with short king and tall legend surrounded by cash" class="hero-img">
     <h1>Height → Money Compensator</h1>
-    <div class="sub">How much extra income does a guy need so women will "see" him as taller? Pure comedy, zero science.</div>
+    <div class="sub">How much extra income does a guy need so women will "see" him as taller? Toggle between the internet meme number and actual research data. No peer-reviewed papers were harmed.</div>
   </div>
 
   <div class="card">
-    <label>Your height <span class="hint">Inches (or just accept your fate)</span></label>
-    <div class="range-row">
-      <input id="height" type="range" min="60" max="78" value="68" aria-label="Your height in inches">
-      <input id="heightVal" type="number" min="60" max="78" value="68" aria-label="Your height in inches (number)">
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="modeMeme" onclick="setMode('meme')">Internet Meme ($28k/inch)</button>
+      <button class="mode-btn" id="modeReal" onclick="setMode('real')">Actual Research (~$1k/inch)</button>
     </div>
 
-    <label style="margin-top:18px">Target "perceived" height <span class="hint">What you wish women thought you were</span></label>
-    <div class="range-row">
-      <input id="target" type="range" min="66" max="78" value="72" aria-label="Target perceived height">
-      <input id="targetVal" type="number" min="66" max="78" value="72" aria-label="Target perceived height (number)">
+    <label>Your height
+      <span class="hint" id="modeHint">The sacred meme number: $28,000 per inch of deficit. Short-king tax applies under 5'8".</span>
+    </label>
+    <div class="feet-row">
+      <div>
+        <span class="hint" style="margin:0 0 4px">Feet</span>
+        <div class="range-row">
+          <input id="hFt" type="range" min="4" max="7" value="5" aria-label="Height feet">
+          <input id="hFtVal" type="number" min="4" max="7" value="5" aria-label="Height feet (number)">
+        </div>
+      </div>
+      <div>
+        <span class="hint" style="margin:0 0 4px">Inches</span>
+        <div class="range-row">
+          <input id="hIn" type="range" min="0" max="11" value="8" aria-label="Height inches">
+          <input id="hInVal" type="number" min="0" max="11" value="8" aria-label="Height inches (number)">
+        </div>
+      </div>
+    </div>
+
+    <label style="margin-top:18px">Target "perceived" height
+      <span class="hint">What you wish women thought you were</span>
+    </label>
+    <div class="feet-row">
+      <div>
+        <span class="hint" style="margin:0 0 4px">Feet</span>
+        <div class="range-row">
+          <input id="tFt" type="range" min="4" max="7" value="6" aria-label="Target feet">
+          <input id="tFtVal" type="number" min="4" max="7" value="6" aria-label="Target feet (number)">
+        </div>
+      </div>
+      <div>
+        <span class="hint" style="margin:0 0 4px">Inches</span>
+        <div class="range-row">
+          <input id="tIn" type="range" min="0" max="11" value="0" aria-label="Target inches">
+          <input id="tInVal" type="number" min="0" max="11" value="0" aria-label="Target inches (number)">
+        </div>
+      </div>
     </div>
 
     <label style="margin-top:18px">Base salary already earned <span class="hint">Your current reality (USD)</span></label>
@@ -88,28 +131,45 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
   <div class="card result" aria-live="polite">
     <div class="emoji" id="emoji">📏💰</div>
     <div class="small">REQUIRED TOTAL ANNUAL INCOME TO "BECOME" THE TARGET HEIGHT</div>
-    <div class="big" id="total">—</div>
+    <div class="big" id="total">&mdash;</div>
     <div class="ratio" id="extra">Move the sliders</div>
     <div class="bar"><div class="fill" id="fill"></div></div>
-    <div class="small" id="verdict">—</div>
+    <div class="small" id="verdict">&mdash;</div>
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 8px">The "formula" (for entertainment only)</h3>
+    <h3 style="margin:0 0 8px">The "formula"</h3>
     <div class="breakdown" id="breakdown"></div>
     <div class="funny" id="joke"></div>
+    <div class="cite" id="cite" style="display:none">
+      <strong>Research basis:</strong> Case &amp; Paxson (2008) found each inch of height is associated with a ~1.5% increase in wages (British data). Persico et al. (2004) estimated ~2.2%/inch for men. At U.S. median male earnings (~$50k), that&rsquo;s roughly $750&ndash;$1,100/inch &mdash; far less than the meme, but the meme is funnier. The premium is largely explained by cognitive &amp; non-cognitive skills correlated with height, not pure discrimination.
+    </div>
     <footer>
-      This is pure internet satire. Real human attraction is complicated, messy, and not a spreadsheet. No peer-reviewed papers were harmed (or consulted) in the making of this calculator. Height preferences exist; the exact dollar-per-inch conversion rate is made up for laughs.
+      This is pure internet satire. Real human attraction is complicated, messy, and not a spreadsheet. Height preferences exist; the exact dollar-per-inch conversion rate is made up for laughs (or derived from academic papers, depending on your mode).
     </footer>
   </div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
+let mode = "meme";
+const PER_INCH_MEME = 28000;
+const PER_INCH_REAL = 1000;
+
+function setMode(m){
+  mode = m;
+  $("modeMeme").classList.toggle("active", m === "meme");
+  $("modeReal").classList.toggle("active", m === "real");
+  $("cite").style.display = m === "real" ? "block" : "none";
+  $("modeHint").textContent = m === "meme"
+    ? "The sacred meme number: $28,000 per inch of deficit. Short-king tax applies under 5\u20328\u2033."
+    : "Based on Case & Paxson (2008) and Persico et al. (2004): ~1.5\u20132.2% wage increase per inch, ~$1,000/inch at U.S. median male income (~$50k).";
+  calc();
+}
 
 function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
 
-function bind(rangeId, numId){
+function bindRange(rangeId, numId){
   const r = $(rangeId), n = $(numId);
   const min = +r.min, max = +r.max, step = +r.step || 1;
   r.oninput = () => { n.value = r.value; calc(); };
@@ -138,16 +198,30 @@ function buildRow(label, value){
   return row;
 }
 
+function getHeightInches(){
+  return (+$("hFt").value * 12) + +$("hIn").value;
+}
+
+function getTargetInches(){
+  return (+$("tFt").value * 12) + +$("tIn").value;
+}
+
+function fmtHeight(inches){
+  const ft = Math.floor(inches / 12);
+  const inchesRemaining = inches % 12;
+  return `${ft}\u2032${inchesRemaining}\u2033`;
+}
+
 function calc(){
-  const h = +$("height").value;
-  const t = +$("target").value;
+  const h = getHeightInches();
+  const t = getTargetInches();
   const base = +$("base").value;
 
   const deficit = Math.max(0, t - h);
-  const perInch = 28000;
+  const perInch = mode === "meme" ? PER_INCH_MEME : PER_INCH_REAL;
   const heightTax = deficit * perInch;
 
-  const shortPenalty = h < 68 ? (68 - h) * 12000 : 0;
+  const shortPenalty = h < 68 ? (68 - h) * (mode === "meme" ? 12000 : 400) : 0;
 
   const wealthDiscount = base > 120000 ? Math.min(0.35, (base - 120000) / 800000) : 0;
 
@@ -186,10 +260,12 @@ function calc(){
 
   const bd = $("breakdown");
   bd.innerHTML = "";
+  bd.appendChild(buildRow("Height", `${fmtHeight(h)} (${h} in)`));
+  bd.appendChild(buildRow("Target", `${fmtHeight(t)} (${t} in)`));
   bd.appendChild(buildRow("Height deficit", `${deficit} inch${deficit!==1?"es":""}`));
-  bd.appendChild(buildRow("Base rate ($28k per inch)", fmt(heightTax)));
+  bd.appendChild(buildRow(`Base rate (${mode==="meme"?"$28k":"~$1k"} per inch)`, fmt(heightTax)));
   bd.appendChild(buildRow("Short-king penalty (under 5\u20328\u2033)", fmt(shortPenalty)));
-  bd.appendChild(buildRow("Weight discount", `\u2212${Math.round(wealthDiscount*100)}%`));
+  bd.appendChild(buildRow("Wealth discount", `\u2212${Math.round(wealthDiscount*100)}%`));
   bd.appendChild(buildRow("Extra required", fmt(adjusted)));
 
   const jokes = [
@@ -198,14 +274,19 @@ function calc(){
     "Pro tip: standing on a wallet only works if the wallet is thick enough.",
     "This calculator assumes linear preference. Reality is more like a step function at 6\u20320\u2033.",
     "If the number scares you, just tell people you\u2019re 6\u20320\u2033 in Europe.",
-    "The real flex is being happy at your actual height. But that\u2019s less funny."
+    "The real flex is being happy at your actual height. But that\u2019s less funny.",
+    mode === "real"
+      ? "Academic researchers spent years proving what the internet already knew: short = expensive."
+      : "The meme number is 28x the research number. Peer review hasn\u2019t caught up yet."
   ];
   $("joke").textContent = jokes[Math.floor(Math.random()*jokes.length)];
 }
 
-bind("height","heightVal");
-bind("target","targetVal");
-bind("base","baseVal");
+bindRange("hFt","hFtVal");
+bindRange("hIn","hInVal");
+bindRange("tFt","tFtVal");
+bindRange("tIn","tInVal");
+bindRange("base","baseVal");
 calc();
 </script>
 </body>
