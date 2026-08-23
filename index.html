@@ -95,8 +95,8 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
       <div>
         <span class="hint" style="margin:0 0 4px">Inches</span>
         <div class="range-row">
-          <input id="hIn" type="range" min="0" max="11" value="8" aria-label="Height inches">
-          <input id="hInVal" type="number" min="0" max="11" value="8" aria-label="Height inches (number)">
+          <input id="hIn" type="range" min="0" max="11" value="7" aria-label="Height inches">
+          <input id="hInVal" type="number" min="0" max="11" value="7" aria-label="Height inches (number)">
         </div>
       </div>
     </div>
@@ -108,22 +108,22 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
       <div>
         <span class="hint" style="margin:0 0 4px">Feet</span>
         <div class="range-row">
-          <input id="tFt" type="range" min="4" max="7" value="6" aria-label="Target feet">
-          <input id="tFtVal" type="number" min="4" max="7" value="6" aria-label="Target feet (number)">
+          <input id="tFt" type="range" min="4" max="7" value="5" aria-label="Target feet">
+          <input id="tFtVal" type="number" min="4" max="7" value="5" aria-label="Target feet (number)">
         </div>
       </div>
       <div>
         <span class="hint" style="margin:0 0 4px">Inches</span>
         <div class="range-row">
-          <input id="tIn" type="range" min="0" max="11" value="0" aria-label="Target inches">
-          <input id="tInVal" type="number" min="0" max="11" value="0" aria-label="Target inches (number)">
+          <input id="tIn" type="range" min="0" max="11" value="11" aria-label="Target inches">
+          <input id="tInVal" type="number" min="0" max="11" value="11" aria-label="Target inches (number)">
         </div>
       </div>
     </div>
 
     <label style="margin-top:18px">Base salary already earned <span class="hint">Your current reality (USD)</span></label>
     <div class="range-row">
-      <input id="base" type="range" min="30000" max="300000" step="5000" value="70000" aria-label="Base salary">
+      <input id="base" type="range" min="0" max="1000000" step="5000" value="70000" aria-label="Base salary">
       <input id="baseVal" type="number" min="0" max="1000000" step="1000" value="70000" aria-label="Base salary (number)">
     </div>
   </div>
@@ -223,29 +223,26 @@ function calc(){
 
   const shortPenalty = h < 68 ? (68 - h) * (mode === "meme" ? 12000 : 400) : 0;
 
-  const wealthDiscount = base > 120000 ? Math.min(0.35, (base - 120000) / 800000) : 0;
-
-  const rawNeeded = heightTax + shortPenalty;
-  const adjusted = rawNeeded * (1 - wealthDiscount);
-  const total = base + adjusted;
+  const extra = heightTax + shortPenalty;
+  const total = base + extra;
 
   $("total").textContent = fmt(total);
   $("extra").textContent = deficit === 0
     ? "You\u2019re already at or above target. Keep the money."
-    : `That\u2019s ${fmt(adjusted)} extra on top of your current ${fmt(base)}`;
+    : `That\u2019s ${fmt(extra)} extra on top of your current ${fmt(base)}`;
 
   let verdict = "";
   let emoji = "\ud83d\udccf\ud83d\udcb0";
   if(deficit === 0){
     verdict = "Congratulations. You may now talk about the weather like a normal person.";
     emoji = "\ud83d\ude0e\ud83d\udc4d";
-  } else if(total < 90000){
+  } else if(extra < 20000){
     verdict = "Mild inconvenience. A slightly nicer apartment might do it.";
     emoji = "\ud83e\udd37";
-  } else if(total < 150000){
+  } else if(extra < 80000){
     verdict = "You\u2019re in the \u2018nice car + good shoes\u2019 zone.";
     emoji = "\ud83d\ude97\ud83d\udc5f";
-  } else if(total < 250000){
+  } else if(extra < 200000){
     verdict = "Time to start a LinkedIn that screams \u2018provider\u2019.";
     emoji = "\ud83d\udcbc\ud83d\udcc8";
   } else {
@@ -255,18 +252,18 @@ function calc(){
   $("verdict").textContent = verdict;
   $("emoji").textContent = emoji;
 
-  const pct = Math.min(100, (total / 400000) * 100);
+  const barMax = mode === "meme" ? 1200000 : 50000;
+  const pct = Math.min(100, (extra / barMax) * 100);
   $("fill").style.width = pct + "%";
 
   const bd = $("breakdown");
   bd.innerHTML = "";
-  bd.appendChild(buildRow("Height", `${fmtHeight(h)} (${h} in)`));
-  bd.appendChild(buildRow("Target", `${fmtHeight(t)} (${t} in)`));
+  bd.appendChild(buildRow("Your height", `${fmtHeight(h)} (${h} in)`));
+  bd.appendChild(buildRow("Target height", `${fmtHeight(t)} (${t} in)`));
   bd.appendChild(buildRow("Height deficit", `${deficit} inch${deficit!==1?"es":""}`));
-  bd.appendChild(buildRow(`Base rate (${mode==="meme"?"$28k":"~$1k"} per inch)`, fmt(heightTax)));
+  bd.appendChild(buildRow(`Rate (${mode==="meme"?"$28k":"~$1k"} per inch)`, fmt(heightTax)));
   bd.appendChild(buildRow("Short-king penalty (under 5\u20328\u2033)", fmt(shortPenalty)));
-  bd.appendChild(buildRow("Wealth discount", `\u2212${Math.round(wealthDiscount*100)}%`));
-  bd.appendChild(buildRow("Extra required", fmt(adjusted)));
+  bd.appendChild(buildRow("Extra required", fmt(extra)));
 
   const jokes = [
     "Women\u2019s eyes have a built-in currency converter. Science is still catching up.",
