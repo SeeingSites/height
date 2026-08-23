@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Height → Money Compensator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20x='2'%20y='3'%20width='12'%20height='10'%20rx='2'%20fill='%234ecdc4'/%3E%3Ctext%20x='8'%20y='11'%20text-anchor='middle'%20font-size='7'%20fill='white'%20font-weight='bold'%3E%24%3C/text%3E%3C/svg%3E">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<style>
+:root {
+  --bg:            #e8f4fc;
+  --card:          #ffffff;
+  --line:          #b8d4e8;
+  --text:          #1a2b3c;
+  --muted:         #5a7a94;
+  --accent:        #ff6b9d;
+  --accent-2:      #4ecdc4;
+  --accent-3:      #ffe66d;
+  --duck:          #ff9f43;
+  --sky-gradient:  linear-gradient(180deg, #a8d8ff 0%, #e8f4fc 55%, #fff8e7 100%);
+  --radius:        16px;
+  --radius-sm:     10px;
+  --card-shadow:   0 8px 24px rgba(74, 144, 226, 0.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky-gradient);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:28px 18px 50px}
+.hero{margin-bottom:22px;text-align:center}
+.hero-img{width:100%;border-radius:var(--radius);margin-bottom:16px;box-shadow:var(--card-shadow)}
+h1{font-size:32px;margin:0 0 6px;color:#ff6b9d}
+.sub{color:var(--muted);max-width:720px;margin:0 auto 22px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:22px;margin:16px 0;box-shadow:var(--card-shadow)}
+label{display:block;font-weight:700;margin-bottom:8px}
+.hint{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:4px}
+.range-row{display:grid;grid-template-columns:1fr 100px;gap:12px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--accent-2)}
+input[type=number]{width:100%;background:#f0f9ff;border:2px solid var(--line);border-radius:var(--radius-sm);padding:10px;font-size:16px;color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+.result{text-align:center;padding:28px 16px}
+.big{font-size:42px;font-weight:800;color:var(--accent);letter-spacing:-1px}
+.ratio{font-size:18px;margin-top:6px;color:var(--text)}
+.small{color:var(--muted);font-size:13px;margin-top:10px}
+.emoji{font-size:48px;margin-bottom:8px}
+.bar{height:12px;background:#dbeafe;border-radius:99px;overflow:hidden;margin:18px 0}
+.fill{height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));width:0;transition:width .3s ease}
+.breakdown{display:grid;gap:8px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.row:last-child{border:0}
+footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
+.funny{background:#fff8e7;border:2px dashed var(--accent-3);border-radius:var(--radius-sm);padding:12px;margin-top:14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="image.jpg" alt="Height meets money satire calculator" class="hero-img">
+    <h1>Height → Money Compensator</h1>
+    <div class="sub">How much extra income does a guy need so women will "see" him as taller? Pure comedy, zero science.</div>
+  </div>
+
+  <div class="card">
+    <label>Your height <span class="hint">Inches (or just accept your fate)</span></label>
+    <div class="range-row">
+      <input id="height" type="range" min="60" max="78" value="68" aria-label="Your height in inches">
+      <input id="heightVal" type="number" min="60" max="78" value="68" aria-label="Your height in inches (number)">
+    </div>
+
+    <label style="margin-top:18px">Target "perceived" height <span class="hint">What you wish women thought you were</span></label>
+    <div class="range-row">
+      <input id="target" type="range" min="66" max="78" value="72" aria-label="Target perceived height">
+      <input id="targetVal" type="number" min="66" max="78" value="72" aria-label="Target perceived height (number)">
+    </div>
+
+    <label style="margin-top:18px">Base salary already earned <span class="hint">Your current reality (USD)</span></label>
+    <div class="range-row">
+      <input id="base" type="range" min="30000" max="300000" step="5000" value="70000" aria-label="Base salary">
+      <input id="baseVal" type="number" min="0" max="1000000" step="1000" value="70000" aria-label="Base salary (number)">
+    </div>
+  </div>
+
+  <div class="card result" aria-live="polite">
+    <div class="emoji" id="emoji">📏💰</div>
+    <div class="small">REQUIRED TOTAL ANNUAL INCOME TO "BECOME" THE TARGET HEIGHT</div>
+    <div class="big" id="total">—</div>
+    <div class="ratio" id="extra">Move the sliders</div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="small" id="verdict">—</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">The "formula" (for entertainment only)</h3>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="funny" id="joke"></div>
+    <footer>
+      This is pure internet satire. Real human attraction is complicated, messy, and not a spreadsheet. No peer-reviewed papers were harmed (or consulted) in the making of this calculator. Height preferences exist; the exact dollar-per-inch conversion rate is made up for laughs.
+    </footer>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+
+function bind(rangeId, numId){
+  const r = $(rangeId), n = $(numId);
+  const min = +r.min, max = +r.max, step = +r.step || 1;
+  r.oninput = () => { n.value = r.value; calc(); };
+  n.onchange = n.onblur = () => {
+    let v = +n.value;
+    if(isNaN(v)) v = +r.value;
+    v = clamp(v, min, max);
+    v = Math.round(v / step) * step;
+    n.value = v; r.value = v; calc();
+  };
+}
+
+function fmt(n){
+  return "$" + Math.round(n).toLocaleString();
+}
+
+function buildRow(label, value){
+  const row = document.createElement("div");
+  row.className = "row";
+  const s = document.createElement("span");
+  s.textContent = label;
+  const b = document.createElement("strong");
+  b.textContent = value;
+  row.appendChild(s);
+  row.appendChild(b);
+  return row;
+}
+
+function calc(){
+  const h = +$("height").value;
+  const t = +$("target").value;
+  const base = +$("base").value;
+
+  const deficit = Math.max(0, t - h);
+  const perInch = 28000;
+  const heightTax = deficit * perInch;
+
+  const shortPenalty = h < 68 ? (68 - h) * 12000 : 0;
+
+  const wealthDiscount = base > 120000 ? Math.min(0.35, (base - 120000) / 800000) : 0;
+
+  const rawNeeded = heightTax + shortPenalty;
+  const adjusted = rawNeeded * (1 - wealthDiscount);
+  const total = base + adjusted;
+
+  $("total").textContent = fmt(total);
+  $("extra").textContent = deficit === 0
+    ? "You\u2019re already at or above target. Keep the money."
+    : `That\u2019s ${fmt(adjusted)} extra on top of your current ${fmt(base)}`;
+
+  let verdict = "";
+  let emoji = "\ud83d\udccf\ud83d\udcb0";
+  if(deficit === 0){
+    verdict = "Congratulations. You may now talk about the weather like a normal person.";
+    emoji = "\ud83d\ude0e\ud83d\udc4d";
+  } else if(total < 90000){
+    verdict = "Mild inconvenience. A slightly nicer apartment might do it.";
+    emoji = "\ud83e\udd37";
+  } else if(total < 150000){
+    verdict = "You\u2019re in the \u2018nice car + good shoes\u2019 zone.";
+    emoji = "\ud83d\ude97\ud83d\udc5f";
+  } else if(total < 250000){
+    verdict = "Time to start a LinkedIn that screams \u2018provider\u2019.";
+    emoji = "\ud83d\udcbc\ud83d\udcc8";
+  } else {
+    verdict = "Only yacht money can save you now. Or move to a country that uses cm.";
+    emoji = "\ud83d\udea1\ud83d\ude2d";
+  }
+  $("verdict").textContent = verdict;
+  $("emoji").textContent = emoji;
+
+  const pct = Math.min(100, (total / 400000) * 100);
+  $("fill").style.width = pct + "%";
+
+  const bd = $("breakdown");
+  bd.innerHTML = "";
+  bd.appendChild(buildRow("Height deficit", `${deficit} inch${deficit!==1?"es":""}`));
+  bd.appendChild(buildRow("Base rate ($28k per inch)", fmt(heightTax)));
+  bd.appendChild(buildRow("Short-king penalty (under 5\u20328\u2033)", fmt(shortPenalty)));
+  bd.appendChild(buildRow("Weight discount", `\u2212${Math.round(wealthDiscount*100)}%`));
+  bd.appendChild(buildRow("Extra required", fmt(adjusted)));
+
+  const jokes = [
+    "Women\u2019s eyes have a built-in currency converter. Science is still catching up.",
+    "Remember: every inch is a down payment on a future argument about the thermostat.",
+    "Pro tip: standing on a wallet only works if the wallet is thick enough.",
+    "This calculator assumes linear preference. Reality is more like a step function at 6\u20320\u2033.",
+    "If the number scares you, just tell people you\u2019re 6\u20320\u2033 in Europe.",
+    "The real flex is being happy at your actual height. But that\u2019s less funny."
+  ];
+  $("joke").textContent = jokes[Math.floor(Math.random()*jokes.length)];
+}
+
+bind("height","heightVal");
+bind("target","targetVal");
+bind("base","baseVal");
+calc();
+</script>
+</body>
+</html>
