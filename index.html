@@ -77,8 +77,8 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
 
   <div class="card">
     <div class="mode-toggle">
-      <button class="mode-btn active" id="modeMeme" onclick="setMode('meme')">Internet Meme ($28k/inch)</button>
-      <button class="mode-btn" id="modeReal" onclick="setMode('real')">Actual Research (~$1k/inch)</button>
+      <button class="mode-btn active" id="modeMeme" onclick="setMode('meme')">Internet Meme ($20-38k/inch)</button>
+      <button class="mode-btn" id="modeReal" onclick="setMode('real')">Actual Research (~$750-1.4k/inch)</button>
     </div>
 
     <label>Your height
@@ -153,8 +153,6 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
 <script>
 const $ = id => document.getElementById(id);
 let mode = "meme";
-const PER_INCH_MEME = 28000;
-const PER_INCH_REAL = 1000;
 
 function setMode(m){
   mode = m;
@@ -162,8 +160,8 @@ function setMode(m){
   $("modeReal").classList.toggle("active", m === "real");
   $("cite").style.display = m === "real" ? "block" : "none";
   $("modeHint").textContent = m === "meme"
-    ? "The sacred meme number: $28,000 per inch of deficit. Short-king tax applies under 5\u20328\u2033."
-    : "Based on Case & Paxson (2008) and Persico et al. (2004): ~1.5\u20132.2% wage increase per inch, ~$1,000/inch at U.S. median male income (~$50k).";
+    ? "Tiered meme rates: $20k/inch at 5\u20328\u2033+, $28k/inch at 5\u20324\u2033\u20135\u20327\u2033, $38k/inch under 5\u20324\u2033. Each inch costs more the shorter you are."
+    : "Research rates scale too: ~$750/inch at 5\u20328\u2033+, ~$1k/inch at 5\u20324\u2033\u20135\u20327\u2033, ~$1.4k/inch under 5\u20324\u2033. Based on Case & Paxson (2008) and Persico et al. (2004).";
   calc();
 }
 
@@ -218,12 +216,16 @@ function calc(){
   const base = +$("base").value;
 
   const deficit = Math.max(0, t - h);
-  const perInch = mode === "meme" ? PER_INCH_MEME : PER_INCH_REAL;
+
+  let perInch;
+  if(mode === "meme"){
+    perInch = h >= 68 ? 20000 : h >= 64 ? 28000 : 38000;
+  } else {
+    perInch = h >= 68 ? 750 : h >= 64 ? 1000 : 1400;
+  }
+
   const heightTax = deficit * perInch;
-
-  const shortPenalty = h < 68 ? (68 - h) * (mode === "meme" ? 12000 : 400) : 0;
-
-  const extra = heightTax + shortPenalty;
+  const extra = heightTax;
   const total = base + extra;
 
   $("total").textContent = fmt(total);
@@ -256,13 +258,16 @@ function calc(){
   const pct = Math.min(100, (extra / barMax) * 100);
   $("fill").style.width = pct + "%";
 
+  const rateLabel = mode === "meme"
+    ? (h >= 68 ? "$20k" : h >= 64 ? "$28k" : "$38k")
+    : (h >= 68 ? "~$750" : h >= 64 ? "~$1k" : "~$1.4k");
+
   const bd = $("breakdown");
   bd.innerHTML = "";
   bd.appendChild(buildRow("Your height", `${fmtHeight(h)} (${h} in)`));
   bd.appendChild(buildRow("Target height", `${fmtHeight(t)} (${t} in)`));
   bd.appendChild(buildRow("Height deficit", `${deficit} inch${deficit!==1?"es":""}`));
-  bd.appendChild(buildRow(`Rate (${mode==="meme"?"$28k":"~$1k"} per inch)`, fmt(heightTax)));
-  bd.appendChild(buildRow("Short-king penalty (under 5\u20328\u2033)", fmt(shortPenalty)));
+  bd.appendChild(buildRow(`Per-inch rate${h < 68 ? " (short-king tier)" : ""}`, `${rateLabel}/inch`));
   bd.appendChild(buildRow("Extra required", fmt(extra)));
 
   const jokes = [
