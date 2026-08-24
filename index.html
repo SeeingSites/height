@@ -26,7 +26,6 @@
   --duck:          #ff9f43;
   --neon-pink:     #ff2d95;
   --neon-yellow:   #ffe66d;
-  --neon-blue:     #00d4ff;
   --sky-gradient:  linear-gradient(180deg, #4db8ff 0%, #87ceeb 30%, #b8e4f9 60%, #e8f4fc 100%);
   --radius:        16px;
   --radius-sm:     10px;
@@ -46,7 +45,7 @@ label{display:block;font-weight:700;margin-bottom:8px}
 .feet-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 input[type=range]{width:100%;accent-color:var(--accent-2)}
 input[type=number]{width:100%;background:#f0f9ff;border:2px solid var(--line);border-radius:var(--radius-sm);padding:10px;font-size:16px;color:var(--text)}
-input:focus,select:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+input:focus{outline:2px solid var(--accent-2);outline-offset:1px}
 .result{text-align:center;padding:28px 16px}
 .big{font-size:48px;font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,var(--neon-pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .ratio{font-size:18px;margin-top:6px;color:var(--text)}
@@ -61,10 +60,6 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
 .funny{background:#fff8e7;border:2px dashed var(--accent-3);border-radius:var(--radius-sm);padding:12px;margin-top:14px;font-size:14px}
 .cite{background:#f0f9ff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;margin-top:14px;font-size:12px;color:var(--muted);line-height:1.6}
 .cite strong{color:var(--text)}
-.mode-toggle{display:flex;gap:0;border:2px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:16px}
-.mode-btn{flex:1;padding:10px;border:0;background:#f0f9ff;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
-.mode-btn.active{background:var(--accent);color:#fff}
-.mode-btn:not(.active):hover{background:#e0eef8}
 </style>
 </head>
 <body>
@@ -72,17 +67,12 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
   <div class="hero">
     <img src="image.jpg" alt="Neon sign reading Height to Money Compensator with short king and tall legend surrounded by cash" class="hero-img">
     <h1>Height → Money Compensator</h1>
-    <div class="sub">How much extra income does a guy need so women will "see" him as taller? Toggle between the internet meme number and actual research data. No peer-reviewed papers were harmed.</div>
+    <div class="sub">How much extra income does a guy need so women will "see" him as taller? Defaults are U.S. national averages. Pure comedy, zero science.</div>
   </div>
 
   <div class="card">
-    <div class="mode-toggle">
-      <button class="mode-btn active" id="modeMeme" onclick="setMode('meme')">Internet Meme ($20-38k/inch)</button>
-      <button class="mode-btn" id="modeReal" onclick="setMode('real')">Actual Research (~$750-1.4k/inch)</button>
-    </div>
-
     <label>Your height
-      <span class="hint" id="modeHint">The sacred meme number: $28,000 per inch of deficit. Short-king tax applies under 5'8".</span>
+      <span class="hint">U.S. male average: 5&prime;9&Prime; (69 in)</span>
     </label>
     <div class="feet-row">
       <div>
@@ -95,8 +85,8 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
       <div>
         <span class="hint" style="margin:0 0 4px">Inches</span>
         <div class="range-row">
-          <input id="hIn" type="range" min="0" max="11" value="7" aria-label="Height inches">
-          <input id="hInVal" type="number" min="0" max="11" value="7" aria-label="Height inches (number)">
+          <input id="hIn" type="range" min="0" max="11" value="9" aria-label="Height inches">
+          <input id="hInVal" type="number" min="0" max="11" value="9" aria-label="Height inches (number)">
         </div>
       </div>
     </div>
@@ -108,29 +98,31 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
       <div>
         <span class="hint" style="margin:0 0 4px">Feet</span>
         <div class="range-row">
-          <input id="tFt" type="range" min="4" max="7" value="5" aria-label="Target feet">
-          <input id="tFtVal" type="number" min="4" max="7" value="5" aria-label="Target feet (number)">
+          <input id="tFt" type="range" min="4" max="7" value="6" aria-label="Target feet">
+          <input id="tFtVal" type="number" min="4" max="7" value="6" aria-label="Target feet (number)">
         </div>
       </div>
       <div>
         <span class="hint" style="margin:0 0 4px">Inches</span>
         <div class="range-row">
-          <input id="tIn" type="range" min="0" max="11" value="11" aria-label="Target inches">
-          <input id="tInVal" type="number" min="0" max="11" value="11" aria-label="Target inches (number)">
+          <input id="tIn" type="range" min="0" max="11" value="1" aria-label="Target inches">
+          <input id="tInVal" type="number" min="0" max="11" value="1" aria-label="Target inches (number)">
         </div>
       </div>
     </div>
 
-    <label style="margin-top:18px">Base salary already earned <span class="hint">Your current reality (USD)</span></label>
+    <label style="margin-top:18px">Base salary already earned
+      <span class="hint">Your current reality. U.S. median male: ~$55k</span>
+    </label>
     <div class="range-row">
-      <input id="base" type="range" min="0" max="1000000" step="5000" value="70000" aria-label="Base salary">
-      <input id="baseVal" type="number" min="0" max="1000000" step="1000" value="70000" aria-label="Base salary (number)">
+      <input id="base" type="range" min="0" max="1000000" step="5000" value="55000" aria-label="Base salary">
+      <input id="baseVal" type="number" min="0" max="1000000" step="1000" value="55000" aria-label="Base salary (number)">
     </div>
   </div>
 
   <div class="card result" aria-live="polite">
     <div class="emoji" id="emoji">📏💰</div>
-    <div class="small">REQUIRED TOTAL ANNUAL INCOME TO "BECOME" THE TARGET HEIGHT</div>
+    <div class="small">INCOME THE FORMULA SAYS YOU NEED</div>
     <div class="big" id="total">&mdash;</div>
     <div class="ratio" id="extra">Move the sliders</div>
     <div class="bar"><div class="fill" id="fill"></div></div>
@@ -141,29 +133,17 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
     <h3 style="margin:0 0 8px">The "formula"</h3>
     <div class="breakdown" id="breakdown"></div>
     <div class="funny" id="joke"></div>
-    <div class="cite" id="cite" style="display:none">
-      <strong>Research basis:</strong> Case &amp; Paxson (2008) found each inch of height is associated with a ~1.5% increase in wages (British data). Persico et al. (2004) estimated ~2.2%/inch for men. At U.S. median male earnings (~$50k), that&rsquo;s roughly $750&ndash;$1,100/inch &mdash; far less than the meme, but the meme is funnier. The premium is largely explained by cognitive &amp; non-cognitive skills correlated with height, not pure discrimination.
+    <div class="cite">
+      <strong>Research basis:</strong> Case &amp; Paxson (2008) found each inch of height is associated with a ~1.5% increase in wages. Persico et al. (2004) estimated ~2.2%/inch for men. At U.S. median male earnings (~$55k), that&rsquo;s roughly $800&ndash;$1,200/inch &mdash; far less than the internet meme, but the meme is funnier. This calculator uses a meme-tier rate of $28k/inch.
     </div>
     <footer>
-      This is pure internet satire. Real human attraction is complicated, messy, and not a spreadsheet. Height preferences exist; the exact dollar-per-inch conversion rate is made up for laughs (or derived from academic papers, depending on your mode).
+      This is pure internet satire. Real human attraction is complicated, messy, and not a spreadsheet. Height preferences exist; the exact dollar-per-inch conversion rate is made up for laughs.
     </footer>
   </div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-let mode = "meme";
-
-function setMode(m){
-  mode = m;
-  $("modeMeme").classList.toggle("active", m === "meme");
-  $("modeReal").classList.toggle("active", m === "real");
-  $("cite").style.display = m === "real" ? "block" : "none";
-  $("modeHint").textContent = m === "meme"
-    ? "Tiered meme rates: $20k/inch at 5\u20328\u2033+, $28k/inch at 5\u20324\u2033\u20135\u20327\u2033, $38k/inch under 5\u20324\u2033. Each inch costs more the shorter you are."
-    : "Research rates scale too: ~$750/inch at 5\u20328\u2033+, ~$1k/inch at 5\u20324\u2033\u20135\u20327\u2033, ~$1.4k/inch under 5\u20324\u2033. Based on Case & Paxson (2008) and Persico et al. (2004).";
-  calc();
-}
 
 function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
 
@@ -207,7 +187,7 @@ function getTargetInches(){
 function fmtHeight(inches){
   const ft = Math.floor(inches / 12);
   const inchesRemaining = inches % 12;
-  return `${ft}\u2032${inchesRemaining}\u2033`;
+  return ft + "\u2032" + inchesRemaining + "\u2033";
 }
 
 function calc(){
@@ -217,23 +197,17 @@ function calc(){
 
   const deficit = Math.max(0, t - h);
 
-  let perInch;
-  if(mode === "meme"){
-    perInch = h >= 68 ? 20000 : h >= 64 ? 28000 : 38000;
-  } else {
-    perInch = h >= 68 ? 750 : h >= 64 ? 1000 : 1400;
-  }
-
-  const heightTax = deficit * perInch;
-  const extra = Math.max(0, heightTax - base);
-  const total = base + extra;
+  const perInch = 28000;
+  const required = deficit * perInch;
+  const extra = Math.max(0, required - base);
+  const total = Math.max(base, required);
 
   $("total").textContent = fmt(total);
   $("extra").textContent = deficit === 0
     ? "You\u2019re already at or above target. Keep the money."
     : extra === 0
-      ? `You already make ${fmt(base)}. The formula says you\u2019re covered. Still short though.`
-      : `That\u2019s ${fmt(extra)} extra on top of your current ${fmt(base)}`;
+      ? "You already earn " + fmt(base) + ". Formula satisfied. Still short though."
+      : "That\u2019s " + fmt(extra) + " extra on top of your current " + fmt(base);
 
   let verdict = "";
   let emoji = "\ud83d\udccf\ud83d\udcb0";
@@ -243,13 +217,13 @@ function calc(){
   } else if(extra === 0){
     verdict = "Money can\u2019t buy height. But at least you\u2019re rich.";
     emoji = "\ud83d\udcb0\ud83d\udc4c";
-  } else if(extra < 20000){
+  } else if(required < 100000){
     verdict = "Mild inconvenience. A slightly nicer apartment might do it.";
     emoji = "\ud83e\udd37";
-  } else if(extra < 80000){
+  } else if(required < 250000){
     verdict = "You\u2019re in the \u2018nice car + good shoes\u2019 zone.";
     emoji = "\ud83d\ude97\ud83d\udc5f";
-  } else if(extra < 200000){
+  } else if(required < 500000){
     verdict = "Time to start a LinkedIn that screams \u2018provider\u2019.";
     emoji = "\ud83d\udcbc\ud83d\udcc8";
   } else {
@@ -259,21 +233,17 @@ function calc(){
   $("verdict").textContent = verdict;
   $("emoji").textContent = emoji;
 
-  const barMax = mode === "meme" ? 1200000 : 50000;
-  const pct = Math.min(100, (extra / barMax) * 100);
+  const barMax = 1200000;
+  const pct = Math.min(100, (required / barMax) * 100);
   $("fill").style.width = pct + "%";
-
-  const rateLabel = mode === "meme"
-    ? (h >= 68 ? "$20k" : h >= 64 ? "$28k" : "$38k")
-    : (h >= 68 ? "~$750" : h >= 64 ? "~$1k" : "~$1.4k");
 
   const bd = $("breakdown");
   bd.innerHTML = "";
-  bd.appendChild(buildRow("Your height", `${fmtHeight(h)} (${h} in)`));
-  bd.appendChild(buildRow("Target height", `${fmtHeight(t)} (${t} in)`));
-  bd.appendChild(buildRow("Height deficit", `${deficit} inch${deficit!==1?"es":""}`));
-  bd.appendChild(buildRow(`Per-inch rate${h < 68 ? " (short-king tier)" : ""}`, `${rateLabel}/inch`));
-  bd.appendChild(buildRow("Formula requires", fmt(heightTax)));
+  bd.appendChild(buildRow("Your height", fmtHeight(h) + " (" + h + " in)"));
+  bd.appendChild(buildRow("Target height", fmtHeight(t) + " (" + t + " in)"));
+  bd.appendChild(buildRow("Height deficit", deficit + " inch" + (deficit !== 1 ? "es" : "")));
+  bd.appendChild(buildRow("Per-inch rate", "$28k/inch (internet meme)"));
+  bd.appendChild(buildRow("Formula requires", fmt(required)));
   if(extra > 0){
     bd.appendChild(buildRow("You currently earn", fmt(base)));
     bd.appendChild(buildRow("Extra needed", fmt(extra)));
@@ -291,18 +261,16 @@ function calc(){
     "The real flex is being happy at your actual height. But that\u2019s less funny.",
     extra === 0
       ? "Congratulations, you\u2019re rich enough. Too bad that doesn\u2019t add inches."
-      : mode === "real"
-        ? "Academic researchers spent years proving what the internet already knew: short = expensive."
-        : "The meme number is 28x the research number. Peer review hasn\u2019t caught up yet."
+      : "Academic researchers proved short = expensive. The internet just put a price on it."
   ];
-  $("joke").textContent = jokes[Math.floor(Math.random()*jokes.length)];
+  $("joke").textContent = jokes[Math.floor(Math.random() * jokes.length)];
 }
 
-bindRange("hFt","hFtVal");
-bindRange("hIn","hInVal");
-bindRange("tFt","tFtVal");
-bindRange("tIn","tInVal");
-bindRange("base","baseVal");
+bindRange("hFt", "hFtVal");
+bindRange("hIn", "hInVal");
+bindRange("tFt", "tFtVal");
+bindRange("tIn", "tInVal");
+bindRange("base", "baseVal");
 calc();
 </script>
 </body>
