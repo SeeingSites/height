@@ -4,14 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Height → Money Compensator</title>
+<meta name="description" content="How much extra income does a guy need to be &quot;seen&quot; as taller? A satirical height-to-salary calculator using U.S. averages.">
+<link rel="canonical" href="https://height-drab.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Height → Money Compensator">
+<meta property="og:description" content="How much extra income does a guy need to be &quot;seen&quot; as taller? A satirical height-to-salary calculator using U.S. averages.">
+<meta property="og:url" content="https://height-drab.vercel.app/">
+<meta property="og:image" content="https://height-drab.vercel.app/image.jpg">
+<meta property="og:image:width" content="1168">
+<meta property="og:image:height" content="784">
+<meta property="og:image:alt" content="Neon sign reading Height to Money Compensator surrounded by cash">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Height → Money Compensator">
+<meta name="twitter:description" content="How much extra income does a guy need to be &quot;seen&quot; as taller? A satirical height-to-salary calculator using U.S. averages.">
+<meta name="twitter:image" content="https://height-drab.vercel.app/image.jpg">
+<meta name="theme-color" content="#4ecdc4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20x='2'%20y='3'%20width='12'%20height='10'%20rx='2'%20fill='%234ecdc4'/%3E%3Ctext%20x='8'%20y='11'%20text-anchor='middle'%20font-size='7'%20fill='white'%20font-weight='bold'%3E%24%3C/text%3E%3C/svg%3E">
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
+<script src="/analytics-init.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script>
-  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-</script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <style>
 :root {
@@ -35,7 +45,7 @@
 body{margin:0;background:var(--sky-gradient);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 .wrap{max-width:900px;margin:auto;padding:28px 18px 50px}
 .hero{margin-bottom:22px;text-align:center}
-.hero-img{width:100%;border-radius:var(--radius);margin-bottom:16px;box-shadow:0 8px 32px rgba(0,0,0,0.18)}
+.hero-img{width:100%;height:auto;border-radius:var(--radius);margin-bottom:16px;box-shadow:0 8px 32px rgba(0,0,0,0.18)}
 h1{font-size:36px;margin:0 0 6px;font-weight:900;background:linear-gradient(135deg,var(--neon-pink),var(--accent),var(--neon-yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 8px rgba(255,45,149,0.3))}
 .sub{color:var(--muted);max-width:720px;margin:0 auto 22px;font-size:15px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:22px;margin:16px 0;box-shadow:var(--card-shadow)}
@@ -65,7 +75,10 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
 <body>
 <div class="wrap">
   <div class="hero">
-    <img src="image.jpg" alt="Neon sign reading Height to Money Compensator with short king and tall legend surrounded by cash" class="hero-img">
+    <picture>
+      <source type="image/webp" srcset="image-640.webp 640w, image-864.webp 864w, image-1168.webp 1168w" sizes="(max-width: 900px) calc(100vw - 36px), 864px">
+      <img src="image.jpg" alt="Neon sign reading Height to Money Compensator with short king and tall legend surrounded by cash" class="hero-img" width="1168" height="784" loading="eager" fetchpriority="high" decoding="async">
+    </picture>
     <h1>Height → Money Compensator</h1>
     <div class="sub">How much extra income does a guy need so women will "see" him as taller? Defaults are U.S. national averages. Pure comedy, zero science.</div>
   </div>
@@ -142,136 +155,6 @@ footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
   </div>
 </div>
 
-<script>
-const $ = id => document.getElementById(id);
-
-function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
-
-function bindRange(rangeId, numId){
-  const r = $(rangeId), n = $(numId);
-  const min = +r.min, max = +r.max, step = +r.step || 1;
-  r.oninput = () => { n.value = r.value; calc(); };
-  n.onchange = n.onblur = () => {
-    let v = +n.value;
-    if(isNaN(v)) v = +r.value;
-    v = clamp(v, min, max);
-    v = Math.round(v / step) * step;
-    n.value = v; r.value = v; calc();
-  };
-}
-
-function fmt(n){
-  return "$" + Math.round(n).toLocaleString();
-}
-
-function buildRow(label, value){
-  const row = document.createElement("div");
-  row.className = "row";
-  const s = document.createElement("span");
-  s.textContent = label;
-  const b = document.createElement("strong");
-  b.textContent = value;
-  row.appendChild(s);
-  row.appendChild(b);
-  return row;
-}
-
-function getHeightInches(){
-  return (+$("hFt").value * 12) + +$("hIn").value;
-}
-
-function getTargetInches(){
-  return (+$("tFt").value * 12) + +$("tIn").value;
-}
-
-function fmtHeight(inches){
-  const ft = Math.floor(inches / 12);
-  const inchesRemaining = inches % 12;
-  return ft + "\u2032" + inchesRemaining + "\u2033";
-}
-
-function calc(){
-  const h = getHeightInches();
-  const t = getTargetInches();
-  const base = +$("base").value;
-
-  const deficit = Math.max(0, t - h);
-
-  const perInch = 28000;
-  const required = deficit * perInch;
-  const extra = Math.max(0, required - base);
-  const total = Math.max(base, required);
-
-  $("total").textContent = fmt(total);
-  $("extra").textContent = deficit === 0
-    ? "You\u2019re already at or above target. Keep the money."
-    : extra === 0
-      ? "You already earn " + fmt(base) + ". Formula satisfied. Still short though."
-      : "That\u2019s " + fmt(extra) + " extra on top of your current " + fmt(base);
-
-  let verdict = "";
-  let emoji = "\ud83d\udccf\ud83d\udcb0";
-  if(deficit === 0){
-    verdict = "Congratulations. You may now talk about the weather like a normal person.";
-    emoji = "\ud83d\ude0e\ud83d\udc4d";
-  } else if(extra === 0){
-    verdict = "Money can\u2019t buy height. But at least you\u2019re rich.";
-    emoji = "\ud83d\udcb0\ud83d\udc4c";
-  } else if(required < 100000){
-    verdict = "Mild inconvenience. A slightly nicer apartment might do it.";
-    emoji = "\ud83e\udd37";
-  } else if(required < 250000){
-    verdict = "You\u2019re in the \u2018nice car + good shoes\u2019 zone.";
-    emoji = "\ud83d\ude97\ud83d\udc5f";
-  } else if(required < 500000){
-    verdict = "Time to start a LinkedIn that screams \u2018provider\u2019.";
-    emoji = "\ud83d\udcbc\ud83d\udcc8";
-  } else {
-    verdict = "Only yacht money can save you now. Or move to a country that uses cm.";
-    emoji = "\ud83d\udea1\ud83d\ude2d";
-  }
-  $("verdict").textContent = verdict;
-  $("emoji").textContent = emoji;
-
-  const barMax = 1200000;
-  const pct = Math.min(100, (required / barMax) * 100);
-  $("fill").style.width = pct + "%";
-
-  const bd = $("breakdown");
-  bd.innerHTML = "";
-  bd.appendChild(buildRow("Your height", fmtHeight(h) + " (" + h + " in)"));
-  bd.appendChild(buildRow("Target height", fmtHeight(t) + " (" + t + " in)"));
-  bd.appendChild(buildRow("Height deficit", deficit + " inch" + (deficit !== 1 ? "es" : "")));
-  bd.appendChild(buildRow("Per-inch rate", "$28k/inch (internet meme)"));
-  bd.appendChild(buildRow("Formula requires", fmt(required)));
-  if(extra > 0){
-    bd.appendChild(buildRow("You currently earn", fmt(base)));
-    bd.appendChild(buildRow("Extra needed", fmt(extra)));
-  } else if(deficit > 0){
-    bd.appendChild(buildRow("You currently earn", fmt(base)));
-    bd.appendChild(buildRow("Status", "Already covered \u2714\ufe0f"));
-  }
-
-  const jokes = [
-    "Women\u2019s eyes have a built-in currency converter. Science is still catching up.",
-    "Remember: every inch is a down payment on a future argument about the thermostat.",
-    "Pro tip: standing on a wallet only works if the wallet is thick enough.",
-    "This calculator assumes linear preference. Reality is more like a step function at 6\u20320\u2033.",
-    "If the number scares you, just tell people you\u2019re 6\u20320\u2033 in Europe.",
-    "The real flex is being happy at your actual height. But that\u2019s less funny.",
-    extra === 0
-      ? "Congratulations, you\u2019re rich enough. Too bad that doesn\u2019t add inches."
-      : "Academic researchers proved short = expensive. The internet just put a price on it."
-  ];
-  $("joke").textContent = jokes[Math.floor(Math.random() * jokes.length)];
-}
-
-bindRange("hFt", "hFtVal");
-bindRange("hIn", "hInVal");
-bindRange("tFt", "tFtVal");
-bindRange("tIn", "tInVal");
-bindRange("base", "baseVal");
-calc();
-</script>
+<script type="module" src="app.mjs"></script>
 </body>
 </html>
