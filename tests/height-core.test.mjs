@@ -13,7 +13,8 @@ describe('helpers', () => {
   });
   it('fmt rounds and prefixes $', () => {
     assert.equal(fmt(0), '$0');
-    assert.equal(fmt(1234.6), '$' + (1235).toLocaleString());
+    assert.equal(fmt(1234.6), '$1,235');
+    assert.equal(fmt(55000), '$55,000');
   });
   it('clamp bounds values', () => {
     assert.equal(clamp(15, 0, 11), 11);
