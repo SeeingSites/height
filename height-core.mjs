@@ -7,7 +7,7 @@ export const BAR_MAX = 1200000;  // income that fills the progress bar
 export function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
 export function fmt(n) {
-  return "$" + Math.round(n).toLocaleString();
+  return "$" + Math.round(n).toLocaleString("en-US");
 }
 
 export function toInches(feet, inches) {
@@ -84,7 +84,7 @@ export function compute({ heightInches: h, targetInches: t, base }) {
     ["Your height", fmtHeight(h) + " (" + h + " in)"],
     ["Target height", fmtHeight(t) + " (" + t + " in)"],
     ["Height deficit", deficit + " inch" + (deficit !== 1 ? "es" : "")],
-    ["Per-inch rate", "$28k/inch (internet meme)"],
+    ["Per-inch rate", "$" + PER_INCH / 1000 + "k/inch (internet meme)"],
     ["Formula requires", fmt(required)],
   ];
   if (extra > 0) {
